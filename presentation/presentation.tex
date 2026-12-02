@@ -1,0 +1,188 @@
+\documentclass{SKP-beamer}
+
+\usepackage{graphicx}
+\usepackage{hyperref}
+\usepackage[utf8]{inputenc}
+
+\title[Face Recognition]{Face Recognition Based Attendance System}
+\author{Sudhanshu Singh}
+\institute[SIT]{Registration No.: 2301341520\\
+ Branch: CSE\\[6pt]
+ Silicon Institute of Technology, Sambalpur}
+\date{August 20, 2026}
+\logo{\includegraphics[scale=0.12]{sitlogo.png}}
+
+\begin{document}
+
+% -------- Slide 1 -------- %
+\begin{frame}
+  \titlepage
+\end{frame}
+
+% -------- Slide 2 -------- %
+\begin{frame}{Overview}
+\tableofcontents
+\end{frame}
+
+% -------- 1. Introduction -------- %
+\section{Introduction}
+\begin{frame}{Introduction}
+\begin{itemize}
+  \item Attendance management is a critical task in academic and professional environments.
+  \item Traditional manual methods are time-consuming, error-prone, and easy to misuse.
+  \item This project automates attendance using real-time face recognition via a webcam.
+  \item No extra hardware or ID cards are required — just your face.
+\end{itemize}
+\end{frame}
+
+% -------- 2. Learning Objectives -------- %
+\section{Learning Objectives}
+\begin{frame}{Learning Objectives}
+\begin{itemize}
+  \item \textbf{Face Detection --} Understand how OpenCV locates faces in a live video stream.
+  \item \textbf{Recognition --} Learn how LBPH (Local Binary Patterns Histograms) identifies individuals.
+  \item \textbf{Data Management --} Handle student records and attendance logs using CSV files.
+  \item \textbf{GUI Development --} Build a complete desktop application using Python and Tkinter.
+\end{itemize}
+\end{frame}
+
+% -------- 3. Technology Stack Table -------- %
+\section{Technology Stack}
+\begin{frame}{Technology Stack}
+\begin{table}[]
+\centering
+\begin{tabular}{|l|l|l|}
+\hline
+\textbf{Technology} & \textbf{Role} & \textbf{Used For} \\ \hline
+Python 3.12 & Core language & Application logic \\ \hline
+OpenCV (cv2) & Computer vision & Face detection \& recognition \\ \hline
+Tkinter & GUI framework & Desktop interface \\ \hline
+Pandas & Data handling & CSV read/write \\ \hline
+Pillow & Image processing & Training image loading \\ \hline
+\end{tabular}
+\caption{Libraries and tools used in the project}
+\end{table}
+\end{frame}
+
+% -------- 4. System Architecture -------- %
+\section{System Architecture}
+\begin{frame}{System Architecture}
+\begin{itemize}
+  \item \textbf{Registration Module:} Captures 50 face images per student via webcam and stores them locally.
+  \item \textbf{Training Module:} Trains an LBPH face recognizer on the captured images and saves the model.
+  \item \textbf{Recognition Module:} Loads the trained model, detects faces in real time, and predicts the student.
+  \item \textbf{Attendance Module:} Marks attendance on SPACE key press and appends a time-stamped CSV record.
+\end{itemize}
+\end{frame}
+
+% -------- 5. How it Communicates -------- %
+\begin{frame}{How the System Works}
+\begin{table}[]
+\centering
+\begin{tabular}{|l|l|}
+\hline
+\textbf{Step} & \textbf{Action} \\ \hline
+Register & Student ID and name entered; 50 photos captured \\ \hline
+Train & LBPH recognizer trained; model saved as .yml \\ \hline
+Detect & Live webcam frame converted to greyscale \\ \hline
+Predict & Model matches face to a registered student \\ \hline
+Mark & Press SPACE to log name, date, and time \\ \hline
+Save & Attendance appended to a daily CSV file \\ \hline
+\end{tabular}
+\caption{Step-by-step attendance workflow}
+\end{table}
+\end{frame}
+
+% -------- 6. Face Detection -------- %
+\section{Face Detection and Recognition}
+\begin{frame}{Face Detection and Recognition}
+\begin{itemize}
+  \item \textbf{Haar Cascade:} OpenCV's \texttt{haarcascade\_frontalface\_default.xml} detects face regions in each frame.
+  \item \textbf{LBPH Algorithm:} Compares local texture patterns of the detected face against stored training data.
+  \item \textbf{Confidence Score:} A score below 50 is treated as a positive match; higher scores are marked Unknown.
+  \item \textbf{Live Feedback:} A green bounding box and the student's name appear on the camera window instantly.
+\end{itemize}
+\end{frame}
+
+% -------- 7. Attendance Marking -------- %
+\section{Attendance Marking Process}
+\begin{frame}{Attendance Marking Process}
+\begin{itemize}
+  \item The student stands in front of the webcam.
+  \item The system recognises the face and displays the name with a \textbf{green box}.
+  \item The bottom HUD shows: \textit{``SPACE = mark attendance for [Name]''}.
+  \item Pressing \textbf{SPACE} instantly logs the record and closes the camera.
+  \item The attendance table in the application updates in real time.
+  \item All records are saved to \texttt{Attendance/Attendance\_DD-MM-YYYY.csv}.
+\end{itemize}
+\end{frame}
+
+% -------- 8. Project Screenshots -------- %
+\section{Project Screenshots}
+
+% -- 8a: Full UI --
+\begin{frame}{Screenshot 1 -- Main Application Window}
+\begin{center}
+  \includegraphics[width=0.95\textwidth]{ss_full.png}
+\end{center}
+{\small \centering Dark-themed GUI showing the Attendance Table (left) and Student Registration panel (right).}
+\end{frame}
+
+% -- 8b: Left panel zoom -- %
+\begin{frame}{Screenshot 2 -- Attendance Table Panel}
+\begin{center}
+  \includegraphics[height=0.7\textheight, keepaspectratio]{ss_attendance.png}
+\end{center}
+\begin{itemize}
+  \item Displays recognised students with their \textbf{Name}, \textbf{Date}, and \textbf{Time}.
+  \item Rows update \textbf{instantly} when SPACE is pressed in the camera window.
+  \item All records are saved to a daily \texttt{.csv} file automatically.
+\end{itemize}
+\end{frame}
+
+% -- 8c: Right panel zoom -- %
+\begin{frame}{Screenshot 3 -- Registration Panel}
+\begin{center}
+  \includegraphics[height=0.7\textheight, keepaspectratio]{ss_register.png}
+\end{center}
+\begin{itemize}
+  \item Enter \textbf{Student ID} and \textbf{Name}, then click \textit{Capture Images}.
+  \item 50 face images are taken and saved for LBPH model training.
+  \item Click \textit{Save \& Train Profile} (password-protected) to update the model.
+\end{itemize}
+\end{frame}
+
+% -------- 9. Certificate -------- %
+\section{Certificate}
+\begin{frame}{Internship Completion Certificate}
+\begin{center}
+  \includegraphics[height=0.82\textheight, keepaspectratio]{certificate.png}
+\end{center}
+\end{frame}
+
+% -------- 9. Learning Outcomes -------- %
+\section{Learning Outcomes}
+\begin{frame}{Learning Outcomes}
+\begin{itemize}
+  \item Understood how \textbf{Haar Cascade} detects faces in real-time video streams.
+  \item Learned the \textbf{LBPH face recognition} algorithm and how to train and deploy it.
+  \item Built a complete \textbf{desktop GUI} application with Tkinter including styled panels and a live clock.
+  \item Practised file I/O with \textbf{CSV} for persistent data management without a database.
+  \item Gained experience integrating \textbf{multiple Python libraries} into one functional project.
+\end{itemize}
+\end{frame}
+
+% -------- 10. Conclusion -------- %
+\section{Conclusion}
+\begin{frame}{Conclusion}
+\begin{itemize}
+  \item The system automates attendance using face recognition with no additional hardware.
+  \item OpenCV and LBPH provide accurate and fast real-time identification.
+  \item The intuitive GUI allows easy student registration and one-press attendance marking.
+  \item Attendance records are stored as dated CSV files for easy access and reporting.
+\end{itemize}
+\vfill
+\centering{\Large -----------------Thank You-----------------}
+\end{frame}
+
+\end{document}
